@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarbagya Sapkota | Rs.500 Charge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF2800;
+            --secondary: #FFD700;
+            --background: #1A1A1A;
+            --text: #F3F4F6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 40, 0, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8),
+                        0 0 15px rgba(255, 40, 0, 0.1);
+            width: 100%;
+            max-width: 340px;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        .profession {
+            font-size: 16px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: var(--text);
+            margin-bottom: 25px;
+            padding: 10px;
+            background: rgba(255, 40, 0, 0.1);
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .tagline span {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        /* Social Cards */
+        .social-card {
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 40, 0, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8),
+                        0 0 15px rgba(255, 40, 0, 0.1);
+            width: 100%;
+            max-width: 340px;
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .platform-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .instagram .platform-icon { color: #E4405F; }
+        .youtube .platform-icon { color: #FF0000; }
+        .twitter .platform-icon { color: #1DA1F2; }
+        .tiktok .platform-icon { color: #000000; }
+
+        .handle {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .description {
+            font-size: 14px;
+            color: #B0B0B0;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Button */
+        .btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(255, 40, 0, 0.6);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Projects Card */
+        .projects-card {
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 40, 0, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8),
+                        0 0 15px rgba(255, 40, 0, 0.1);
+            width: 100%;
+            max-width: 340px;
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .project-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            font-size: 14px;
+            color: #B0B0B0;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Layout */
+        .social-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 340px;
+        }
+
+        /* Charge Badge */
+        .charge-badge {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: rgba(255, 40, 0, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .container {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 30px;
+            }
+            
+            .profile-card, .social-card, .projects-card {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <img src="https://i.ibb.co/SDrYVGGn/327409119-1976590425645977-3476305926164944667-n.jpg" 
+                 alt="Sarbagya Sapkota" 
+                 class="profile-img"
+                 onerror="this.src='https://ui-avatars.com/api/?name=Sarbagya+Sapkota&background=FF2800&color=fff&size=120'">
+            <div class="name">Sarbagya Sapkota</div>
+            <div class="profession">BUSPARK 5 STAR BHALU WITH PINK LIPS</div>
+            <div class="tagline">"<span>kotha ko charge matra Rs.500</span>"</div>
+            <div class="charge-badge">Rate: Rs.500 / conversation</div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-grid">
+            <!-- Instagram -->
+            <div class="social-card instagram">
+                <div class="platform-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="handle">@sarbagya_sapkota</div>
+                <div class="description">Daily Stories & Behind-the-Scenes</div>
+                <a href="https://www.instagram.com/sarbagya_sapkota/" target="_blank" class="btn">
+                    <i class="fab fa-instagram"></i> Follow
+                </a>
+            </div>
+
+            <!-- YouTube -->
+            <div class="social-card youtube">
+                <div class="platform-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <div class="handle">CineHHG</div>
+                <div class="description">Weekly Tutorials & Vlogs</div>
+                <a href="https://youtube.com/@cinehhg?si=uD2aHmEMyDvPungA" target="_blank" class="btn">
+                    <i class="fab fa-youtube"></i> Subscribe
+                </a>
+            </div>
+
+            <!-- Twitter -->
+            <div class="social-card twitter">
+                <div class="platform-icon">
+                    <i class="fab fa-twitter"></i>
+                </div>
+                <div class="handle">Coming Soon</div>
+                <div class="description">Thoughts & Conversations</div>
+                <a href="#" class="btn" onclick="alert('Twitter coming soon!')">
+                    <i class="fab fa-twitter"></i> Soon
+                </a>
+            </div>
+
+            <!-- TikTok -->
+            <div class="social-card tiktok">
+                <div class="platform-icon">
+                    <i class="fab fa-tiktok"></i>
+                </div>
+                <div class="handle">@srijaney01</div>
+                <div class="description">Quick Tips & Trends</div>
+                <a href="https://www.tiktok.com/@srijaney01" target="_blank" class="btn">
+                    <i class="fab fa-tiktok"></i> Follow
+                </a>
+            </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="projects-card">
+            <h2 style="color: var(--secondary); margin-bottom: 20px; font-size: 22px;">Current Projects</h2>
+            
+            <div class="project-title">Project Hanuman</div>
+            <div class="project-desc">hanuman honi feri</div>
+            
+            <div class="project-title" style="margin-top: 15px;">Project Patanjali</div>
+            <div class="project-desc">pantajali hair oil</div>
+            
+            <div class="project-title" style="margin-top: 15px;">Project Roshni</div>
+            <div class="project-desc">sakxa kosile no competition</div>
+        </div>
+    </div>
+
+    <script>
+        // Simple button click effect
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.textContent.includes('Rs.500') || this.textContent.includes('Follow') || this.textContent.includes('Subscribe')) {
+                    // Add a subtle click effect
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                }
+            });
+        });
+
+        // Profile image fallback
+        const profileImg = document.querySelector('.profile-img');
+        profileImg.onerror = function() {
+            this.src = 'https://ui-avatars.com/api/?name=Sarbagya+Sapkota&background=FF2800&color=fff&size=120';
+        };
+    </script>
+</body>
+</html>
